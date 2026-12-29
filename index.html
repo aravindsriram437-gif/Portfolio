@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aravind | Embedded Systems & ECE Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="grid-overlay"></div>
+
+  <!-- Top Instrument Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="status-dot"></span>
+      <span>SYS://ARAVIND_ECE</span>
+    </div>
+    <nav>
+      <a href="#projects">CH1:PROJECTS</a>
+      <a href="#skills">CH2:SPECS</a>
+      <a href="#milestones">CH3:LOG</a>
+      <a href="#contact">TRIG:CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Live Oscilloscope Canvas -->
+  <section class="hero">
+    <canvas id="scopeCanvas"></canvas>
+    <div class="hero-content">
+      <div class="scope-badge">TIME/DIV: 2.0ms &nbsp;|&nbsp; VOLTS/DIV: 3.3V &nbsp;|&nbsp; TRIG: AUTO</div>
+      <h1>Hi, I'm <span class="cyan">Aravind</span>.</h1>
+      <p class="subtitle">
+        2nd-Year Electronics & Communication Engineering Undergrad @ <strong>Amrita Vishwa Vidyapeetham, Bengaluru</strong>.<br>
+        Building embedded systems, robotics, signal processing pipelines, and IoT prototypes.
+      </p>
+
+      <!-- Interactive Scope Controls -->
+      <div class="scope-controls">
+        <button class="wave-btn active" data-wave="sine">SINE (DSP)</button>
+        <button class="wave-btn" data-wave="square">PWM (MCU)</button>
+        <button class="wave-btn" data-wave="ecg">ECG (BIO)</button>
+        <a href="#projects" class="cta-btn">INSPECT CHANNELS ↓</a>
+      </div>
+
+      <!-- Mini Interactive Terminal -->
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <span>oscilloscope-cli — bash</span>
+          <span class="amber">READY</span>
+        </div>
+        <div class="terminal-output" id="termOutput">
+          <div>Type <span class="cyan">help</span> or click a command below to query system info.</div>
+        </div>
+        <div class="terminal-quick">
+          <button onclick="runCommand('about')">about</button>
+          <button onclick="runCommand('skills')">skills</button>
+          <button onclick="runCommand('robocon')">robocon</button>
+          <button onclick="runCommand('beyond')">beyond_circuit</button>
+          <button onclick="runCommand('clear')">clear</button>
+        </div>
+        <div class="terminal-input-row">
+          <span class="prompt">aravind@ece:~$</span>
+          <input type="text" id="termInput" placeholder="Enter command (e.g., help, about, skills)..." autocomplete="off" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="container">
+    <div class="section-header">
+      <span class="channel-tag">CHANNEL 01</span>
+      <h2>Hardware & Software Prototypes</h2>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">ALL SIGNALS</button>
+      <button class="filter-btn" data-filter="embedded">EMBEDDED / IOT</button>
+      <button class="filter-btn" data-filter="analog">ANALOG / DSP</button>
+      <button class="filter-btn" data-filter="ai">PYTHON / AI</button>
+    </div>
+
+    <div class="projects-grid">
+      <!-- Project 1: ESP8266 Smart Home -->
+      <article class="project-card" data-category="embedded">
+        <div class="card-header">
+          <span>CH1.1 // ESP8266_HOME</span>
+          <span class="freq">2.4 GHz Wi-Fi</span>
+        </div>
+        <div class="img-wrapper">
+          <img src="assets/smart-home-main.jpg" alt="ESP8266 Smart Home & Security System" />
+        </div>
+        <div class="card-body">
+          <h3>ESP8266 Smart Home & Security</h3>
+          <p>Automated climate, lighting, and intrusion system with 472 NTC thermistor fan control, LDR lighting, dual IR alarms, and non-blocking <code>millis()</code> servo door logic.</p>
+          <div class="tags">
+            <span>ESP8266</span><span>C++</span><span>NTC Thermistor</span><span>IR Sensors</span>
+          </div>
+          <button class="inspect-btn" onclick="openModal('smartHome')">VIEW SCHEMATIC & GALLERY</button>
+        </div>
+      </article>
+
+      <!-- Project 2: AraJaAs Smart Parking -->
+      <article class="project-card" data-category="embedded">
+        <div class="card-header">
+          <span>CH1.2 // ARAJAAS_GATE</span>
+          <span class="freq">HC-05 BT</span>
+        </div>
+        <div class="img-wrapper">
+          <img src="assets/arajaas-parking-main.jpg" alt="AraJaAs Smart Parking Gate" />
+        </div>
+        <div class="card-body">
+          <h3>AraJaAs Smart Parking Gate</h3>
+          <p>Automated entry/exit barrier system integrating dual ultrasonic distance sensors, IR slot occupancy detection, dual servo gates, 16x2 LCD feedback, and Bluetooth verification.</p>
+          <div class="tags">
+            <span>Arduino</span><span>Ultrasonic</span><span>Servo</span><span>Bluetooth</span>
+          </div>
+          <button class="inspect-btn" onclick="openModal('smartParking')">VIEW SCHEMATIC & GALLERY</button>
+        </div>
+      </article>
+
+      <!-- Project 3: Biometric ECG Circuit -->
+      <article class="project-card" data-category="analog">
+        <div class="card-header">
+          <span>CH1.3 // BIO_ECG_FRONT_END</span>
+          <span class="freq">0.5–40 Hz</span>
+        </div>
+        <div class="card-placeholder">
+          <div class="placeholder-wave">~/\__/\__~</div>
+          <span>AD8232 + 741 OP-AMP + 393 + 555</span>
+        </div>
+        <div class="card-body">
+          <h3>Analog Biometric ECG Circuit</h3>
+          <p>Breadboard and custom PCB signal-conditioning circuit combining an AD8232 ECG sensor with 741 op-amp filtering, LM393 comparator peak detection, and 555 timer pulse output.</p>
+          <div class="tags">
+            <span>PCB Design</span><span>741 Op-Amp</span><span>AD8232</span><span>LTspice</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 4: Offline Voice Assistant -->
+      <article class="project-card" data-category="ai embedded">
+        <div class="card-header">
+          <span>CH1.4 // EDGE_VOICE_PI</span>
+          <span class="freq">LOCAL STT/TTS</span>
+        </div>
+        <div class="card-placeholder">
+          <div class="placeholder-wave">[ VOSK ] -> [ FASTAPI ] -> [ PIPER ]</div>
+          <span>OFFLINE SPEECH PIPELINE</span>
+        </div>
+        <div class="card-body">
+          <h3>Offline Edge Voice Assistant</h3>
+          <p>Low-latency local speech interface built for Raspberry Pi using Vosk offline STT, Piper neural TTS, and a FastAPI WebSocket web interface with GPIO hardware simulation.</p>
+          <div class="tags">
+            <span>Python</span><span>FastAPI</span><span>Vosk / Piper</span><span>Raspberry Pi</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Skills & Specs Section -->
+  <section id="skills" class="container">
+    <div class="section-header">
+      <span class="channel-tag">CHANNEL 02</span>
+      <h2>Technical Specifications</h2>
+    </div>
+    <div class="specs-grid">
+      <div class="spec-box">
+        <h3>// EMBEDDED & HARDWARE</h3>
+        <ul>
+          <li>Arduino, ESP8266 / NodeMCU, Raspberry Pi</li>
+          <li>Analog & Digital Circuit Design, Breadboard & PCB</li>
+          <li>Sensors & Actuators (Ultrasonic, IR, NTC, Servos, LCDs)</li>
+          <li>UART, I2C, SPI, Bluetooth Serial</li>
+        </ul>
+      </div>
+      <div class="spec-box">
+        <h3>// SIMULATION & SIGNAL PROCESSING</h3>
+        <ul>
+          <li>MATLAB (FFT, FIR/IIR Filter Design, Audio DSP)</li>
+          <li>LTspice (MOSFET/BJT Amplifiers, AC/DC Sweeps)</li>
+          <li>Digital Logic Design (FSMs, Shift Registers, Counters)</li>
+        </ul>
+      </div>
+      <div class="spec-box">
+        <h3>// SOFTWARE & DATA</h3>
+        <ul>
+          <li>Python (FastAPI, NumPy, Pandas, Matplotlib)</li>
+          <li>Hugging Face Transformers & Computer Vision</li>
+          <li>C / C++, SQL (Google BigQuery), HTML / CSS / JS</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements & Timeline -->
+  <section id="milestones" class="container">
+    <div class="section-header">
+      <span class="channel-tag">CHANNEL 03</span>
+      <h2>System Log & Milestones</h2>
+    </div>
+    <div class="timeline">
+      <div class="log-entry">
+        <span class="timestamp">[2026.04]</span>
+        <div>
+          <strong>ABU Robocon 2026 ("Kung Fu Quest") — Team Amrita Robotics</strong>
+          <p>Cleared Stage 1 with a score of <strong>82/100</strong>, engineering embedded robotics subsystems.</p>
+        </div>
+      </div>
+      <div class="log-entry">
+        <span class="timestamp">[2025.07]</span>
+        <div>
+          <strong>ABU Robocon 2025 National Finalist — IIT Delhi</strong>
+          <p>Scored <strong>96/100</strong> in Stage 1 (up from 86/100 in 2024) to qualify for the national finals at IIT Delhi.</p>
+        </div>
+      </div>
+      <div class="log-entry">
+        <span class="timestamp">[BEYOND]</span>
+        <div>
+          <strong>Music & Acoustics</strong>
+          <p>Mandolin and electric guitar player—practicing Carnatic swaras and adapting rock & Indian film melodies.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Footer -->
+  <footer id="contact" class="container footer">
+    <div class="section-header">
+      <span class="channel-tag">TRIGGER</span>
+      <h2>Establish Connection</h2>
+    </div>
+    <p>Open to Embedded Systems, VLSI, and Robotics internships & collaborations.</p>
+    <div class="contact-links">
+      <a href="mailto:aravindsriram437@gmail.com" class="cta-btn">SEND EMAIL</a>
+      <a href="https://github.com/aravindsriram437-gif" target="_blank" class="wave-btn">GITHUB</a>
+      <a href="https://linkedin.com/" target="_blank" class="wave-btn">LINKEDIN</a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="modal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button class="close-modal" onclick="forceCloseModal()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
