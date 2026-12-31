@@ -131,12 +131,12 @@ const modalData = {
   smartHome: {
     title: 'ESP8266 Smart Home & Security System',
     details: 'Built on NodeMCU (ESP8266) using non-blocking millis() state logic so sensor polling, 472 NTC thermistor fan PWM, LDR lighting, and dual IR intrusion alarms execute concurrently without blocking servo door actuation.',
-    images: ['assets/smart-home-main.jpg', 'assets/smart-home-detail.jpg']
+    images: ['smart-home-main.jpg', 'smart-home-detail.jpg']
   },
   smartParking: {
     title: 'AraJaAs Smart Parking Gate',
     details: 'Dual-ultrasonic vehicle entry/exit detection paired with IR parking bay sensors, a 16x2 LCD live slot counter, dual servo barrier arms, and SoftwareSerial Bluetooth access verification.',
-    images: ['assets/arajaas-parking-main.jpg', 'assets/arajaas-parking-angle2.jpg']
+    images: ['arajaas-parking-main.jpg', 'arajaas-parking-angle2.jpg']
   }
 };
 
