@@ -82,7 +82,7 @@ const commands = {
   help: 'Available commands: <span class="cyan">about</span>, <span class="cyan">skills</span>, <span class="cyan">robocon</span>, <span class="cyan">beyond</span>, <span class="cyan">clear</span>',
   about: 'Aravind — 2nd-year B.Tech ECE student at Amrita Vishwa Vidyapeetham, Bengaluru. Focused on Embedded Systems, VLSI, IoT & DSP.',
   skills: 'MCU: Arduino, ESP8266, RPi | Tools: MATLAB, LTspice | Code: C/C++, Python (FastAPI, NumPy, Pandas), SQL.',
-  robocon: 'Team Amrita Robotics: Stage 1 score 82/100 in ABU Robocon 2026; 96/100 in 2025 (National Finalist at IIT Delhi).',
+  robocon: 'Executive at Team Amrita Robotics (Sep 2025 – May 2026). The team scored 82/100 in ABU Robocon 2026 Stage 1.',
   beyond: 'When away from the breadboard: playing Carnatic swaras & rock melodies on mandolin and electric guitar.'
 };
 
@@ -130,8 +130,9 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
 const modalData = {
   smartHome: {
     title: 'ESP8266 Smart Home & Security System',
-    details: 'Built on NodeMCU (ESP8266) using non-blocking millis() state logic so sensor polling, 472 NTC thermistor fan PWM, LDR lighting, and dual IR intrusion alarms execute concurrently without blocking servo door actuation.',
-    images: ['smart-home-main.jpg', 'smart-home-detail.jpg']
+    details: 'Built on NodeMCU (ESP8266) with 4.7 kΩ NTC thermistor fan switching, LDR lighting, dual IR intrusion alarms and a push-button servo door, using millis() timers for the buzzer and door.',
+    images: ['smart-home-main.jpg', 'smart-home-detail.jpg', 'smart-home-circuit.png'],
+    links: [['ARDUINO CODE', 'smart-home.ino'], ['PROJECT REPORT (PDF)', 'smart-home-report.pdf']]
   },
   smartParking: {
     title: 'AraJaAs Smart Parking Gate',
@@ -149,6 +150,9 @@ function openModal(key) {
     <p style="color: var(--muted); font-size: 0.92rem;">${data.details}</p>
     <div class="modal-gallery">
       ${data.images.map(src => `<img src="${src}" alt="${data.title}">`).join('')}
+    </div>
+    <div class="contact-links">
+      ${(data.links || []).map(([label, href]) => `<a class="wave-btn" href="${href}" target="_blank">${label}</a>`).join('')}
     </div>
   `;
   document.getElementById('projectModal').style.display = 'flex';
